@@ -40,7 +40,14 @@
 /*  Alternative random number generator  */
 
 #define AltRandom	drand48()
+#ifndef _WIN32
 double drand48(void);
+#else
+double drand48(void)
+{
+    return rand() / (RAND_MAX + 1.0);
+}
+#endif
 
 Boolean SuppressErrorMessages=false;
 #define XError(a,b,c)   if (! SuppressErrorMessages) Error(a,b,c)
@@ -450,7 +457,7 @@ DataRec GetDataRec(FILE *Df, Boolean Train)
 			{
 			    /*  Add value to list  */
 
-			    if ( MaxAttVal[Att] >= (long) AttValName[Att][0] )
+			    if ( MaxAttVal[Att] >= (long)(intptr_t) AttValName[Att][0] )
 			    {
 				XError(TOOMANYVALS, AttName[Att],
 					 (char *) AttValName[Att][0] - 1);

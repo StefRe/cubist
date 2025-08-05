@@ -389,7 +389,7 @@ void ExplicitAtt(FILE *Nf)
 	    }
 
 	    AttValName[MaxAtt] = Alloc(v+3, String);
-	    AttValName[MaxAtt][0] = (char *) (long) v+1;
+	    AttValName[MaxAtt][0] = (char *) (intptr_t) v+1;
 	    AttValName[MaxAtt][(MaxAttVal[MaxAtt]=1)] = strdup("N/A");
 	}
 	else
@@ -511,7 +511,7 @@ void ListAttsUsed(void)
     {
 	if ( DefOp(D[e]) == OP_ATT )
 	{
-	    Att = (Attribute) DefSVal(D[e]);
+	    Att = (Attribute)(intptr_t) DefSVal(D[e]);
 	    if ( ! DefUses[Att] )
 	    {
 		DefUses[Att] = true;

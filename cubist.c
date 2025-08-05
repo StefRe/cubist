@@ -36,7 +36,9 @@
 #include "extern.i"
 
 #include <sys/time.h>
+#ifndef _WIN32
 #include <sys/resource.h>
+#endif
 
 #define SetOpt(V)	V = strtod(OptArg, &EndPtr);\
 			if ( ! EndPtr || *EndPtr != '\00' ) break;\
@@ -58,6 +60,7 @@ int main(int Argc, char *Argv[])
     CaseNo		SaveMaxCase, i, NCWt=0;
     Attribute		Att;
 
+#ifndef _WIN32
     struct rlimit RL;
 
     /*  Make sure there is a largish runtime stack  */
@@ -72,6 +75,7 @@ int main(int Argc, char *Argv[])
     }
 
     setrlimit(RLIMIT_STACK, &RL);
+#endif
 
     /*  Check for output to be saved to a file  */
 

@@ -8,8 +8,13 @@
 CC	= gcc -ffloat-store
 OFLAGS = -O3
 CFLAGS = -DVerbOpt -g -Wall -O0
-LFLAGS = $(S)
-SHELL  = /bin/csh
+ifeq ($(OS), Windows_NT)
+        LFLAGS = $(S) -Wl,--stack,20971520
+        PROGRAM = cubist.exe
+else
+        LFLAGS = $(S)
+        PROGRAM = cubist
+endif
 
 
 #	Definitions of file sets
@@ -70,8 +75,8 @@ cubist:\
 	$(src) defns.i text.i Makefile
 	cat defns.i $(src)\
 		| egrep -v 'defns.i|extern.i' >cubistgt.c
-	$(CC) $(LFLAGS) $(OFLAGS) -o cubist cubistgt.c -lm
-	strip cubist
+	$(CC) $(LFLAGS) $(OFLAGS) -o $(PROGRAM) cubistgt.c -lm
+	strip $(PROGRAM)
 	rm cubistgt.c
 
 
